@@ -1,0 +1,2297 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>University Exam Portal | بوابة الامتحانات الجامعية</title>
+    <style>
+        /* =
+           DESIGN TOKENS & BASE STYLES (ZERO EXTERNAL DEPENDENCIES)
+           = */
+        :root {
+            --primary: #0f6cbf;
+            --primary-dark: #0b5394;
+            --bg-body: #f4f6f9;
+            --bg-card: #ffffff;
+            --border-color: #d1d5db;
+            --moodle-blue: #e7f3f5;
+            --moodle-blue-border: #bce0e6;
+            --moodle-meta: #f8f9fa;
+            --text-main: #1d2125;
+            --text-muted: #5c6570;
+            --danger: #d93025;
+            --success: #1e8e3e;
+            --warning: #b45309;
+        }
+
+    * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+    }
+
+    body {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Tahoma", sans-serif;
+        background-color: var(--bg-body);
+        color: var(--text-main);
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        line-height: 1.5;
+        overflow-x: hidden;
+    }
+
+    button, select, input, label, textarea {
+        font-family: inherit;
+    }
+
+    button {
+        cursor: pointer;
+    }
+
+    .hidden {
+        display: none !important;
+    }
+
+    /* =====================================================================
+       HEADER & TIMER
+       ===================================================================== */
+    header {
+        background: #ffffff;
+        border-bottom: 1px solid var(--border-color);
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+        position: sticky;
+        top: 0;
+        z-index: 30;
+    }
+
+    .header-inner {
+        max-width: 1240px;
+        margin: 0 auto;
+        padding: 10px 16px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .brand-logo {
+        width: 38px;
+        height: 38px;
+        background: var(--primary);
+        color: #ffffff;
+        border-radius: 6px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+        font-size: 18px;
+        flex-shrink: 0;
+    }
+
+    .brand-title {
+        font-size: 16px;
+        font-weight: 700;
+        color: var(--text-main);
+    }
+
+    .brand-sub {
+        font-size: 12px;
+        color: var(--text-muted);
+    }
+
+    .header-status {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+
+    .badge {
+        font-size: 12px;
+        font-weight: 600;
+        padding: 4px 10px;
+        border-radius: 4px;
+        border: 1px solid var(--border-color);
+        background: #f8f9fa;
+        color: var(--text-main);
+    }
+
+    .badge-blue {
+        background: #eff6ff;
+        color: var(--primary);
+        border-color: #bfdbfe;
+    }
+
+    .badge-green {
+        background: #ecfdf5;
+        color: #065f46;
+        border-color: #a7f3d0;
+    }
+
+    .timer-box {
+        border: 2px solid var(--danger);
+        background: #ffffff;
+        padding: 4px 12px;
+        border-radius: 4px;
+        font-weight: 700;
+        font-size: 15px;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        color: var(--text-main);
+    }
+
+    .timer-box.urgent {
+        background: #fef2f2;
+        color: var(--danger);
+        animation: pulse 1s infinite;
+    }
+
+    @keyframes pulse {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0.7; }
+    }
+
+    /* =====================================================================
+       MAIN CONTAINER & CARDS
+       ===================================================================== */
+    main {
+        max-width: 1240px;
+        width: 100%;
+        margin: 0 auto;
+        padding: 20px 16px;
+        flex: 1;
+    }
+
+    .card {
+        background: var(--bg-card);
+        border: 1px solid var(--border-color);
+        border-radius: 6px;
+        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+    }
+
+    /* =====================================================================
+       SETUP & PASSWORD SCREEN
+       ===================================================================== */
+    .setup-wrapper {
+        max-width: 860px;
+        margin: 0 auto;
+    }
+
+    .setup-header {
+        background: var(--primary);
+        color: #ffffff;
+        padding: 20px 24px;
+        border-radius: 6px 6px 0 0;
+    }
+
+    .setup-header h2 {
+        font-size: 20px;
+        margin-bottom: 4px;
+    }
+
+    .setup-header p {
+        font-size: 13px;
+        opacity: 0.92;
+    }
+
+    .setup-body {
+        padding: 24px;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .alert-box {
+        padding: 12px 16px;
+        border-radius: 5px;
+        font-size: 13px;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+    }
+
+    .alert-error {
+        background: #fef2f2;
+        border: 1px solid #fecaca;
+        border-left: 4px solid var(--danger);
+        color: #991b1b;
+    }
+
+    .alert-success {
+        background: #ecfdf5;
+        border: 1px solid #a7f3d0;
+        border-left: 4px solid var(--success);
+        color: #065f46;
+    }
+
+    .section-label {
+        display: block;
+        font-size: 14px;
+        font-weight: 700;
+        margin-bottom: 8px;
+        color: var(--text-main);
+    }
+
+    .course-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 12px;
+    }
+
+    .course-card {
+        border: 1.5px solid var(--border-color);
+        border-radius: 6px;
+        padding: 14px;
+        background: #ffffff;
+        cursor: pointer;
+        transition: all 0.15s ease;
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        text-align: left;
+        width: 100%;
+    }
+
+    .course-card:hover {
+        border-color: var(--primary);
+    }
+
+    .course-card.active {
+        border: 2px solid var(--primary);
+        background: #f0f7ff;
+    }
+
+    .course-icon {
+        width: 38px;
+        height: 38px;
+        border-radius: 6px;
+        background: #e0f2fe;
+        color: var(--primary);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+        font-size: 15px;
+        flex-shrink: 0;
+    }
+
+    .course-title {
+        font-weight: 700;
+        font-size: 14px;
+        color: var(--text-main);
+    }
+
+    .course-desc {
+        font-size: 12px;
+        color: var(--text-muted);
+        margin-top: 2px;
+    }
+
+    .course-saved-tag {
+        display: inline-block;
+        margin-top: 5px;
+        font-size: 11px;
+        font-weight: 700;
+        padding: 2px 7px;
+        border-radius: 4px;
+        background: #dcfce7;
+        color: #166534;
+    }
+
+    .mode-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 12px;
+    }
+
+    .mode-option {
+        border: 1.5px solid var(--border-color);
+        border-radius: 6px;
+        padding: 14px;
+        cursor: pointer;
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        background: #ffffff;
+    }
+
+    .mode-option.active {
+        border: 2px solid var(--primary);
+        background: #f0f7ff;
+    }
+
+    .settings-row {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+        gap: 12px;
+        background: #f8f9fa;
+        padding: 16px;
+        border-radius: 6px;
+        border: 1px solid #e5e7eb;
+        align-items: end;
+    }
+
+    .form-control {
+        width: 100%;
+        padding: 9px 12px;
+        border: 1px solid var(--border-color);
+        border-radius: 5px;
+        font-size: 14px;
+        background: #ffffff;
+        color: var(--text-main);
+    }
+
+    .form-control:focus {
+        outline: none;
+        border-color: var(--primary);
+        box-shadow: 0 0 0 2px rgba(15, 108, 191, 0.15);
+    }
+
+    .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 9px 16px;
+        border-radius: 5px;
+        font-size: 14px;
+        font-weight: 600;
+        border: 1px solid transparent;
+        transition: background 0.15s, border-color 0.15s;
+        user-select: none;
+    }
+
+    .btn-sm {
+        padding: 6px 12px;
+        font-size: 12.5px;
+    }
+
+    .btn-primary {
+        background: var(--primary);
+        color: #ffffff;
+    }
+
+    .btn-primary:hover {
+        background: var(--primary-dark);
+    }
+
+    .btn-outline-primary {
+        background: #eff6ff;
+        color: var(--primary);
+        border-color: var(--primary);
+    }
+
+    .btn-outline-primary:hover {
+        background: #dbeafe;
+    }
+
+    .btn-outline-success {
+        background: #ecfdf5;
+        color: #065f46;
+        border-color: #10b981;
+    }
+
+    .btn-outline-success:hover {
+        background: #d1fae5;
+    }
+
+    .btn-outline-danger {
+        background: #fef2f2;
+        color: #991b1b;
+        border-color: #f87171;
+    }
+
+    .btn-outline-danger:hover {
+        background: #fee2e2;
+    }
+
+    .btn-secondary {
+        background: #e5e7eb;
+        color: #1f2937;
+    }
+
+    .btn-secondary:hover {
+        background: #d1d5db;
+    }
+
+    .btn-secondary:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+    }
+
+    .saved-bank-panel {
+        background: #f0fdf4;
+        border: 1px solid #86efac;
+        border-radius: 6px;
+        padding: 14px 16px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .saved-bank-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .password-box {
+        border-top: 1px solid #e5e7eb;
+        padding-top: 20px;
+        max-width: 440px;
+        margin: 0 auto;
+        width: 100%;
+        text-align: center;
+    }
+
+    .password-input-row {
+        display: flex;
+        gap: 8px;
+        margin-top: 10px;
+    }
+
+    /* =====================================================================
+       EXAM SCREEN (MOODLE CLASSIC STYLE - SINGLE QUESTION PER PAGE)
+       ===================================================================== */
+    .breadcrumb {
+        background: #ffffff;
+        border: 1px solid var(--border-color);
+        border-radius: 5px;
+        padding: 10px 16px;
+        margin-bottom: 16px;
+        font-size: 13px;
+        color: var(--text-muted);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .exam-grid {
+        display: grid;
+        grid-template-columns: 1fr 270px;
+        gap: 20px;
+        align-items: start;
+    }
+
+    @media (max-width: 900px) {
+        .exam-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    .question-card {
+        background: #ffffff;
+        border: 1px solid var(--border-color);
+        border-radius: 5px;
+        padding: 20px;
+    }
+
+    .question-inner-layout {
+        display: flex;
+        gap: 16px;
+        align-items: flex-start;
+    }
+
+    @media (max-width: 680px) {
+        .question-inner-layout {
+            flex-direction: column;
+        }
+    }
+
+    .moodle-meta-box {
+        width: 165px;
+        flex-shrink: 0;
+        background: var(--moodle-meta);
+        border: 1px solid #dee2e6;
+        border-radius: 4px;
+        padding: 12px;
+        font-size: 12px;
+    }
+
+    @media (max-width: 680px) {
+        .moodle-meta-box {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+    }
+
+    .moodle-meta-box h3 {
+        font-size: 14px;
+        font-weight: 700;
+        margin-bottom: 4px;
+    }
+
+    .flag-btn {
+        margin-top: 10px;
+        background: transparent;
+        border: 1px solid transparent;
+        padding: 5px 8px;
+        border-radius: 4px;
+        font-size: 12px;
+        font-weight: 600;
+        color: #374151;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+    }
+
+    @media (max-width: 680px) {
+        .flag-btn {
+            margin-top: 0;
+        }
+    }
+
+    .flag-btn:hover {
+        background: #e5e7eb;
+    }
+
+    .flag-btn.flagged {
+        color: var(--danger);
+        background: #fef2f2;
+        border-color: #fecaca;
+    }
+
+    .moodle-question-box {
+        flex: 1;
+        width: 100%;
+        background-color: var(--moodle-blue);
+        border: 1px solid var(--moodle-blue-border);
+        border-radius: 4px;
+        padding: 22px 24px;
+    }
+
+    .q-stem {
+        font-size: 16.5px;
+        font-weight: 500;
+        color: #111827;
+        margin-bottom: 18px;
+        line-height: 1.65;
+        white-space: pre-line;
+    }
+
+    .select-one-label {
+        font-size: 14px;
+        color: #374151;
+        margin-bottom: 12px;
+    }
+
+    .options-list {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .option-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        padding: 8px 10px;
+        border-radius: 4px;
+        cursor: pointer;
+        transition: background 0.12s;
+        font-size: 15px;
+    }
+
+    .option-item:hover {
+        background: rgba(255, 255, 255, 0.65);
+    }
+
+    .option-item.selected {
+        background: rgba(255, 255, 255, 0.92);
+        font-weight: 600;
+    }
+
+    .option-item input[type="radio"] {
+        margin-top: 4px;
+        width: 16px;
+        height: 16px;
+        accent-color: var(--primary);
+        cursor: pointer;
+        flex-shrink: 0;
+    }
+
+    .option-letter {
+        font-weight: 600;
+        color: #1f2937;
+        flex-shrink: 0;
+    }
+
+    .option-text {
+        flex: 1;
+        color: #111827;
+    }
+
+    .clear-choice-btn {
+        margin-top: 14px;
+        background: none;
+        border: none;
+        color: var(--primary);
+        font-size: 13px;
+        text-decoration: underline;
+        padding: 2px 0;
+    }
+
+    .exam-nav-footer {
+        margin-top: 20px;
+        padding-top: 16px;
+        border-top: 1px solid #e5e7eb;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+    }
+
+    /* Quiz Navigation Sidebar */
+    .nav-sidebar {
+        background: #ffffff;
+        border: 1px solid var(--border-color);
+        border-radius: 5px;
+        padding: 16px;
+        position: sticky;
+        top: 72px;
+    }
+
+    .nav-sidebar-header {
+        font-size: 14px;
+        font-weight: 700;
+        padding-bottom: 10px;
+        margin-bottom: 10px;
+        border-bottom: 1px solid #e5e7eb;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    .nav-legend {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        font-size: 11px;
+        color: var(--text-muted);
+        margin-bottom: 12px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid #f3f4f6;
+    }
+
+    .legend-item {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+    }
+
+    .qn-grid {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 6px;
+        max-height: 360px;
+        overflow-y: auto;
+        padding: 2px;
+    }
+
+    @media (max-width: 900px) {
+        .qn-grid {
+            grid-template-columns: repeat(10, 1fr);
+        }
+    }
+
+    @media (max-width: 520px) {
+        .qn-grid {
+            grid-template-columns: repeat(6, 1fr);
+        }
+    }
+
+    .qn-btn {
+        position: relative;
+        height: 40px;
+        border: 1px solid #8f959e;
+        border-radius: 3px;
+        background: #ffffff;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding-top: 3px;
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--text-main);
+        overflow: hidden;
+    }
+
+    .qn-btn:hover:not(.qn-locked) {
+        border-color: var(--primary);
+    }
+
+    .qn-btn.qn-current {
+        border: 2.5px solid #111827;
+        font-weight: 800;
+    }
+
+    .qn-btn .qn-fill {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        height: 15px;
+        background: transparent;
+    }
+
+    .qn-btn.qn-answered .qn-fill {
+        background: #cbd5e1;
+        border-top: 1px solid #94a3b8;
+    }
+
+    .qn-btn .qn-flag-tri {
+        position: absolute;
+        top: 0;
+        right: 0;
+        width: 0;
+        height: 0;
+        border-style: solid;
+        border-width: 0 11px 11px 0;
+        border-color: transparent var(--danger) transparent transparent;
+        display: none;
+    }
+
+    .qn-btn.qn-flagged .qn-flag-tri {
+        display: block;
+    }
+
+    .qn-btn.qn-locked {
+        background: #e5e7eb;
+        color: #9ca3af;
+        cursor: not-allowed;
+        border-color: #d1d5db;
+    }
+
+    .finish-link-box {
+        margin-top: 14px;
+        padding-top: 12px;
+        border-top: 1px solid #e5e7eb;
+    }
+
+    .finish-link {
+        background: none;
+        border: none;
+        color: var(--primary);
+        font-size: 14px;
+        font-weight: 600;
+        padding: 4px 0;
+        width: 100%;
+        text-align: left;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .finish-link:hover {
+        text-decoration: underline;
+    }
+
+    /* =====================================================================
+       SUMMARY & RESULTS TABLES
+       ===================================================================== */
+    .summary-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 14px;
+    }
+
+    .summary-table th, .summary-table td {
+        padding: 10px 14px;
+        border-bottom: 1px solid #e5e7eb;
+        text-align: left;
+    }
+
+    .summary-table th {
+        background: #f8f9fa;
+        font-weight: 700;
+    }
+
+    .results-stats {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        gap: 12px;
+        margin-top: 16px;
+    }
+
+    .stat-box {
+        background: #f8f9fa;
+        border: 1px solid #e5e7eb;
+        border-radius: 5px;
+        padding: 14px;
+        text-align: center;
+    }
+
+    .stat-label {
+        font-size: 11px;
+        text-transform: uppercase;
+        font-weight: 700;
+        color: var(--text-muted);
+    }
+
+    .stat-val {
+        font-size: 20px;
+        font-weight: 700;
+        margin-top: 4px;
+    }
+
+    /* =====================================================================
+       MODALS
+       ===================================================================== */
+    .modal-backdrop {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.55);
+        z-index: 100;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 16px;
+    }
+
+    .modal-box {
+        background: #ffffff;
+        border-radius: 6px;
+        border: 1px solid var(--border-color);
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        width: 100%;
+        max-width: 860px;
+        max-height: 92vh;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+    }
+
+    .modal-header {
+        padding: 16px 20px;
+        border-bottom: 1px solid #e5e7eb;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+    }
+
+    .modal-body {
+        padding: 16px 20px;
+        overflow-y: auto;
+        flex: 1;
+    }
+
+    .modal-footer {
+        padding: 14px 20px;
+        border-top: 1px solid #e5e7eb;
+        background: #f8f9fa;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .import-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+    }
+
+    @media (max-width: 720px) {
+        .import-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    .import-textarea {
+        width: 100%;
+        height: 290px;
+        padding: 12px;
+        border: 1px solid var(--border-color);
+        border-radius: 5px;
+        font-family: monospace;
+        font-size: 12.5px;
+        resize: vertical;
+    }
+
+    .preview-box {
+        height: 290px;
+        overflow-y: auto;
+        border: 1px solid var(--border-color);
+        border-radius: 5px;
+        background: #f8f9fa;
+        padding: 10px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .preview-item {
+        background: #ffffff;
+        border: 1px solid #d1d5db;
+        border-radius: 4px;
+        padding: 8px 10px;
+        font-size: 12px;
+    }
+
+    .preview-item.valid {
+        border-left: 3px solid var(--success);
+    }
+
+    .preview-item.warn {
+        border-left: 3px solid #f59e0b;
+    }
+
+    .saved-q-card {
+        background: #f9fafb;
+        border: 1px solid #d1d5db;
+        border-radius: 5px;
+        padding: 12px;
+        margin-bottom: 10px;
+        font-size: 13px;
+    }
+</style>
+</head>
+<body>
+
+<!-- ===================================================================== -->
+<!-- TOP HEADER BAR                                                        -->
+<!-- ===================================================================== -->
+<header>
+    <div class="header-inner">
+        <div class="brand">
+            <div class="brand-logo">U</div>
+            <div>
+                <div class="brand-title">University E-Exam Portal</div>
+                <div class="brand-sub">Moodle Computer-Based Assessment System</div>
+            </div>
+        </div>
+
+        <div id="header-exam-info" class="header-status hidden">
+            <span id="header-course-badge" class="badge badge-blue">Microbiology</span>
+            <span id="header-mode-badge" class="badge">Two-Way Exam</span>
+            <div id="timer-container" class="timer-box">
+                <span style="font-size:12px; font-weight:normal; color:#555;">Time left</span>
+                <span id="timer-display">01:00:00</span>
+            </div>
+        </div>
+    </div>
+</header>
+
+<main>
+    <!-- ================================================================= -->
+    <!-- VIEW 1: SETUP & PASSWORD GATE                                     -->
+    <!-- ================================================================= -->
+    <section id="view-setup" class="setup-wrapper">
+        <div class="card">
+            <div class="setup-header">
+                <h2>بوابة الدخول إلى الامتحان الجامعي المحوسب</h2>
+                <p>Computer-Based University Examination System (Persistent Local Archive)</p>
+            </div>
+
+            <div class="setup-body">
+                <!-- Notification / Error / Success Alert -->
+                <div id="setup-alert" class="alert-box alert-error hidden">
+                    <span id="setup-alert-text">Notification message</span>
+                    <button type="button" id="btn-close-alert" style="background:none;border:none;font-weight:bold;font-size:16px;">&times;</button>
+                </div>
+
+                <!-- Step 1: Four Subjects Selection -->
+                <div>
+                    <label class="section-label">1. اختر المادة الدراسية (Select Subject):</label>
+                    <div class="course-grid" id="course-grid">
+                        <button type="button" class="course-card active" data-course="microbiology">
+                            <div class="course-icon">MB</div>
+                            <div>
+                                <div class="course-title">Microbiology</div>
+                                <div class="course-desc">Bacteriology, Virology &amp; Immunology</div>
+                                <span id="badge-saved-microbiology" class="course-saved-tag hidden"></span>
+                            </div>
+                        </button>
+
+                        <button type="button" class="course-card" data-course="pathology">
+                            <div class="course-icon" style="background:#fee2e2;color:#b91c1c;">PA</div>
+                            <div>
+                                <div class="course-title">Pathology</div>
+                                <div class="course-desc">General &amp; Systemic Pathology</div>
+                                <span id="badge-saved-pathology" class="course-saved-tag hidden"></span>
+                            </div>
+                        </button>
+
+                        <button type="button" class="course-card" data-course="oral_physio">
+                            <div class="course-icon" style="background:#dcfce7;color:#15803d;">OP</div>
+                            <div>
+                                <div class="course-title">Oral Physiology and Biology</div>
+                                <div class="course-desc">Saliva, Mastication &amp; Oral Tissues</div>
+                                <span id="badge-saved-oral_physio" class="course-saved-tag hidden"></span>
+                            </div>
+                        </button>
+
+                        <button type="button" class="course-card" data-course="head_neck">
+                            <div class="course-icon" style="background:#f3e8ff;color:#7e22ce;">HN</div>
+                            <div>
+                                <div class="course-title">Head and Neck Anatomy</div>
+                                <div class="course-desc">Cranial Nerves, Triangles &amp; Osteology</div>
+                                <span id="badge-saved-head_neck" class="course-saved-tag hidden"></span>
+                            </div>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Step 2: Navigation Mode (One-Way vs Two-Way) -->
+                <div>
+                    <label class="section-label">2. نظام التنقل في الامتحان (Navigation Mode):</label>
+                    <div class="mode-grid">
+                        <label class="mode-option active" id="label-two-way">
+                            <input type="radio" name="examMode" value="two-way" checked style="margin-top:4px;">
+                            <div>
+                                <div style="font-weight:700; font-size:14px;">Two-Way Exam (تنقل حر)</div>
+                                <div style="font-size:12px; color:#5c6570; margin-top:2px;">يمكنك التنقل للأمام والخلف بحرية والضغط على أي رقم سؤال في القائمة الجانبية.</div>
+                            </div>
+                        </label>
+
+                        <label class="mode-option" id="label-one-way">
+                            <input type="radio" name="examMode" value="one-way" style="margin-top:4px;">
+                            <div>
+                                <div style="font-weight:700; font-size:14px;">One-Way Exam (اتجاه واحد)</div>
+                                <div style="font-size:12px; color:#5c6570; margin-top:2px;">نظام تسلسلي: زر التالي فقط، ويتم قفل الأسئلة السابقة بعد تجاوزها.</div>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Step 3: Question Count, Duration & Custom Question Bank -->
+                <div class="settings-row">
+                    <div>
+                        <label style="display:block; font-size:12px; font-weight:700; margin-bottom:5px;">عدد الأسئلة (Questions):</label>
+                        <select id="question-count-select" class="form-control">
+                            <option value="60" selected>60 Questions (Default Bank)</option>
+                            <option value="30">30 Questions</option>
+                            <option value="15">15 Questions</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label style="display:block; font-size:12px; font-weight:700; margin-bottom:5px;">مدة الامتحان (Duration):</label>
+                        <select id="duration-select" class="form-control">
+                            <option value="60" selected>60 Minutes (1 Hour)</option>
+                            <option value="45">45 Minutes</option>
+                            <option value="30">30 Minutes</option>
+                            <option value="15">15 Minutes</option>
+                            <option value="1">1 Minute (Test Auto-Submit)</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <button type="button" id="btn-open-import" class="btn btn-outline-primary" style="width:100%;">
+                            + إضافة / تعديل أسئلتك الخاصة
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Persistent Saved Questions Management Panel -->
+                <div id="saved-bank-panel" class="saved-bank-panel hidden">
+                    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+                        <div id="saved-bank-summary" style="font-size:13px; font-weight:700; color:#065f46;">
+                            الأسئلة المحفوظة دائماً في المتصفح
+                        </div>
+                        <span class="badge badge-green">محفوظ في المتصفح (localStorage)</span>
+                    </div>
+                    <div class="saved-bank-actions">
+                        <button type="button" id="btn-view-saved" class="btn btn-sm btn-outline-success">
+                            عرض الأسئلة والإجابات المحفوظة
+                        </button>
+                        <button type="button" id="btn-export-json" class="btn btn-sm btn-outline-primary">
+                            تصدير نسخة (JSON)
+                        </button>
+                        <button type="button" id="btn-export-txt" class="btn btn-sm btn-outline-primary">
+                            تصدير نصي (TXT)
+                        </button>
+                        <button type="button" id="btn-reset-custom" class="btn btn-sm btn-outline-danger">
+                            حذف الأسئلة المحفوظة لهذه المادة
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Step 4: Password Gate (2007) -->
+                <div class="password-box">
+                    <label for="exam-password" style="font-weight:700; font-size:14px; display:block;">
+                        أدخل كلمة مرور الامتحان (Quiz Password)
+                    </label>
+                    <span style="font-size:12px; color:#5c6570;">كلمة السر المطلوبة للدخول هي: <strong>2007</strong></span>
+                    <div class="password-input-row">
+                        <input type="password" id="exam-password" class="form-control" placeholder="أدخل 2007 هنا..." style="text-align:center; font-weight:bold; letter-spacing:2px;">
+                        <button type="button" id="btn-start-exam" class="btn btn-primary" style="white-space:nowrap;">
+                            بدء الامتحان &rarr;
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================================================================= -->
+    <!-- VIEW 2: EXAM SCREEN (STRICTLY ONE QUESTION PER PAGE)              -->
+    <!-- ================================================================= -->
+    <section id="view-exam" class="hidden">
+        <div class="breadcrumb">
+            <div>
+                My courses / <strong id="breadcrumb-course" style="color:var(--primary);">Microbiology</strong> / Final Exam
+            </div>
+            <div id="one-way-banner" class="hidden" style="color:#b45309; background:#fffbeb; border:1px solid #fde68a; padding:2px 8px; border-radius:4px; font-weight:600; font-size:12px;">
+                One-Way Mode: Cannot return to previous questions
+            </div>
+        </div>
+
+        <div class="exam-grid">
+            <!-- Single Question Card -->
+            <div class="question-card">
+                <div class="question-inner-layout">
+                    <!-- Left Metadata & Flag Box -->
+                    <div class="moodle-meta-box">
+                        <div>
+                            <h3>Question <span id="q-num-label">1</span></h3>
+                            <div id="q-status-label" style="color:#5c6570; margin-top:4px;">Not yet answered</div>
+                            <div style="color:#6b7280; margin-top:2px;">Marked out of 1.00</div>
+                        </div>
+                        <button type="button" id="btn-toggle-flag" class="flag-btn">
+                            <span id="flag-icon">&#9872;</span>
+                            <span id="flag-text">Flag question</span>
+                        </button>
+                    </div>
+
+                    <!-- Classic Light-Blue Moodle Question Box -->
+                    <div class="moodle-question-box">
+                        <div id="question-stem" class="q-stem" dir="auto">Question text here...</div>
+                        <div class="select-one-label">Select one:</div>
+                        <div id="options-list" class="options-list"></div>
+                        <button type="button" id="btn-clear-choice" class="clear-choice-btn hidden">Clear my choice</button>
+                    </div>
+                </div>
+
+                <!-- Footer Navigation -->
+                <div class="exam-nav-footer">
+                    <button type="button" id="btn-prev" class="btn btn-secondary">&larr; Previous page</button>
+                    <button type="button" id="btn-next" class="btn btn-primary">Next page &rarr;</button>
+                </div>
+            </div>
+
+            <!-- Right Sidebar: Quiz Navigation -->
+            <aside class="nav-sidebar">
+                <div class="nav-sidebar-header">
+                    <span>Quiz navigation</span>
+                    <span id="nav-progress-text" style="font-size:12px; font-weight:normal; color:#5c6570;">0 / 60</span>
+                </div>
+
+                <div class="nav-legend">
+                    <div class="legend-item">
+                        <span style="width:12px;height:12px;border:1px solid #888;background:#fff;display:inline-block;"></span>
+                        <span>Unanswered</span>
+                    </div>
+                    <div class="legend-item">
+                        <span style="width:12px;height:12px;border:1px solid #888;background:linear-gradient(#fff 50%, #cbd5e1 50%);display:inline-block;"></span>
+                        <span>Saved</span>
+                    </div>
+                    <div class="legend-item">
+                        <span style="width:12px;height:12px;border:1px solid #888;background:#fff;position:relative;display:inline-block;">
+                            <span style="position:absolute;top:0;right:0;border-top:6px solid #d93025;border-left:6px solid transparent;"></span>
+                        </span>
+                        <span>Flagged</span>
+                    </div>
+                </div>
+
+                <div id="qn-grid" class="qn-grid"></div>
+
+                <div class="finish-link-box">
+                    <button type="button" id="btn-finish-attempt" class="finish-link">
+                        <span>Finish attempt ...</span>
+                        <span>&rarr;</span>
+                    </button>
+                </div>
+            </aside>
+        </div>
+    </section>
+
+    <!-- ================================================================= -->
+    <!-- VIEW 3: SUMMARY OF ATTEMPT                                        -->
+    <!-- ================================================================= -->
+    <section id="view-summary" class="hidden" style="max-width:850px; margin:0 auto;">
+        <div class="card" style="padding:24px;">
+            <h2 style="font-size:20px; margin-bottom:4px;">Summary of attempt</h2>
+            <p style="font-size:13px; color:#5c6570; margin-bottom:16px;">راجع حالة جميع الأسئلة قبل التسليم النهائي للامتحان.</p>
+
+            <div style="max-height:400px; overflow-y:auto; border:1px solid #e5e7eb; border-radius:5px; margin-bottom:20px;">
+                <table class="summary-table">
+                    <thead>
+                        <tr>
+                            <th>Question</th>
+                            <th>Status</th>
+                            <th>Flagged</th>
+                        </tr>
+                    </thead>
+                    <tbody id="summary-tbody"></tbody>
+                </table>
+            </div>
+
+            <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px;">
+                <button type="button" id="btn-return-attempt" class="btn btn-secondary">Return to attempt</button>
+                <button type="button" id="btn-open-submit-modal" class="btn btn-primary">Submit all and finish</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================================================================= -->
+    <!-- VIEW 4: FINAL RESULTS & PER-QUESTION REVIEW                       -->
+    <!-- ================================================================= -->
+    <section id="view-results" class="hidden" style="max-width:920px; margin:0 auto;">
+        <div class="card" style="padding:24px; margin-bottom:20px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; border-bottom:1px solid #e5e7eb; padding-bottom:16px;">
+                <div>
+                    <span id="result-reason" class="badge badge-blue" style="margin-bottom:6px; display:inline-block;">Manual Submission</span>
+                    <h2 id="result-title" style="font-size:20px;">Microbiology - Final Exam</h2>
+                </div>
+                <button type="button" id="btn-new-exam" class="btn btn-primary">امتحان جديد / الرئيسية</button>
+            </div>
+
+            <div class="results-stats">
+                <div class="stat-box">
+                    <div class="stat-label">State</div>
+                    <div class="stat-val">Finished</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-label">Score</div>
+                    <div class="stat-val" id="res-score" style="color:var(--primary);">0 / 60</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-label">Grade (%)</div>
+                    <div class="stat-val" id="res-percent" style="color:var(--success);">0%</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-label">Time Taken</div>
+                    <div class="stat-val" id="res-time">00:00</div>
+                </div>
+            </div>
+        </div>
+
+        <div id="review-list" style="display:flex; flex-direction:column; gap:14px;"></div>
+    </section>
+</main>
+
+<!-- ===================================================================== -->
+<!-- MODAL 1: CONFIRM SUBMISSION                                           -->
+<!-- ===================================================================== -->
+<div id="modal-submit" class="modal-backdrop hidden">
+    <div class="modal-box" style="max-width:450px;">
+        <div class="modal-header">
+            <h3 style="font-size:17px;">Confirmation</h3>
+            <button type="button" id="btn-close-submit-x" style="background:none;border:none;font-size:20px;">&times;</button>
+        </div>
+        <div class="modal-body">
+            <p style="font-size:14px; margin-bottom:10px;">
+                Once you submit, you will no longer be able to change your answers for this attempt.
+            </p>
+            <p style="font-size:13px; color:#5c6570;">
+                بمجرد تأكيد التسليم، لن تتمكن من تعديل إجاباتك لهذه المحاولة.
+            </p>
+            <div id="submit-unanswered-warn" class="hidden" style="margin-top:12px; padding:10px; background:#fffbeb; border:1px solid #fde68a; color:#92400e; font-size:12px; border-radius:4px;">
+                تنبيه: لا يزال لديك أسئلة غير مجابة!
+            </div>
+        </div>
+        <div class="modal-footer" style="justify-content:flex-end;">
+            <button type="button" id="btn-cancel-submit" class="btn btn-secondary">Cancel</button>
+            <button type="button" id="btn-confirm-submit" class="btn btn-primary">Submit all and finish</button>
+        </div>
+    </div>
+</div>
+
+<!-- ===================================================================== -->
+<!-- MODAL 2: CUSTOM QUESTIONS IMPORTER (SAVED TO LOCALSTORAGE)            -->
+<!-- ===================================================================== -->
+<div id="modal-import" class="modal-backdrop hidden">
+    <div class="modal-box">
+        <div class="modal-header">
+            <div>
+                <h3 id="import-modal-title" style="font-size:17px;">إضافة أسئلتك الخاصة مع مفتاح الإجابة</h3>
+                <p style="font-size:12px; color:#5c6570;">يتم حفظ الأسئلة وإجاباتها المحددة تلقائياً في المتصفح (localStorage) للعودة إليها في أي وقت.</p>
+            </div>
+            <button type="button" id="btn-close-import-x" style="background:none;border:none;font-size:22px;">&times;</button>
+        </div>
+
+        <div class="modal-body">
+            <div style="background:#eff6ff; border:1px solid #bfdbfe; padding:10px 12px; border-radius:5px; font-size:12.5px; color:#1e3a8a; margin-bottom:14px;">
+                <strong>طريقة الكتابة:</strong> اكتب نص السؤال، ثم الخيارات (a, b, c, d)، وتحتها مباشرة اكتب الجواب الصحيح مثل:
+                <code style="background:#fff; padding:1px 5px; border-radius:3px;">Answer: b</code> أو
+                <code style="background:#fff; padding:1px 5px; border-radius:3px;">الجواب: ب</code> أو ضع نجمة <code>*</code> بجانب الخيار الصحيح.
+            </div>
+
+            <div class="import-grid">
+                <div>
+                    <label style="display:block; font-size:12px; font-weight:700; margin-bottom:6px;">1. الصق الأسئلة والإجابات هنا:</label>
+                    <textarea id="custom-textarea" class="import-textarea" placeholder="1. يدخل في كلفة الموجودات الثابتة بالإضافة إلى قيمة الشراء ما يلي باستثناء:
+a. الخصم التجاري 
+b. كلفة إعادة التوزيع أو إعادة التنظيم لأعمال الشركة 
+c. مصاريف شحن الموجودات 
+d. مصاريف فك أو هدم الموجودات 
+Answer: a
+
+	0.	Which cranial nerve exits through the stylomastoid foramen? 
+	0.	a. Trigeminal nerve (CN V) 
+	0.	b. Facial nerve (CN VII) 
+	0.	c. Glossopharyngeal nerve (CN IX) 
+	0.	d. Vagus nerve (CN X) 
+	0.	Answer: b"></textarea> 
+	0.	</div>
+
+	0.	             <div>
+	0.	                 <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+	0.	                     <label style="font-size:12px; font-weight:700;">2. معاينة الأسئلة والإجابات المعتمدة:</label>
+	0.	                     <span id="preview-count" class="badge badge-blue">0 سؤال</span>
+	0.	                 </div>
+	0.	                 <div id="preview-container" class="preview-box">
+	0.	                     <div style="text-align:center; color:#6b7280; font-size:12px; margin-top:80px;">
+	0.	                         الصق أسئلتك في المربع المجاور لتظهر هنا معاينة كل سؤال مع جوابه المعتمد...
+	0.	                     </div>
+	0.	                 </div>
+	0.	             </div>
+	0.	         </div>
+	0.	     </div>
+	0.	
+	0.	     <div class="modal-footer">
+	0.	         <button type="button" id="btn-clear-custom-modal" style="background:none;border:none;color:#b91c1c;font-size:13px;font-weight:600;text-decoration:underline;">
+	0.	             حذف المحفوظ واستعادة الافتراضي
+	0.	         </button>
+	0.	         <div style="display:flex; gap:8px;">
+	0.	             <button type="button" id="btn-cancel-import" class="btn btn-secondary">إلغاء</button>
+	0.	             <button type="button" id="btn-save-import" class="btn btn-primary">
+	0.	                 حفظ واعتماد الأسئلة (<span id="save-count-num">0</span>)
+	0.	             </button>
+	0.	         </div>
+	0.	     </div>
+	0.	 </div>
+ </div>
+
+ <!-- = -->
+ <!-- MODAL 3: VIEW SAVED CUSTOM QUESTIONS & EXPORT BACKUP                  -->
+ <!-- = -->
+ <div id="modal-saved-view" class="modal-backdrop hidden">
+     <div class="modal-box">
+         <div class="modal-header">
+             <div>
+                 <h3 id="saved-view-title" style="font-size:17px;">الأسئلة المحفوظة في المتصفح</h3>
+                 <p style="font-size:12px; color:#5c6570;">هذه الأسئلة محفوظة بشكل دائم في ذاكرة المتصفح ولن تضيع عند إغلاق الصفحة.</p>
+             </div>
+             <button type="button" id="btn-close-saved-x" style="background:none;border:none;font-size:22px;">&times;</button>
+         </div>
+         <div id="saved-view-body" class="modal-body"></div>
+         <div class="modal-footer">
+             <button type="button" id="btn-edit-saved-from-modal" class="btn btn-sm btn-outline-primary">
+                 تعديل / إضافة أسئلة
+             </button>
+             <button type="button" id="btn-close-saved-footer" class="btn btn-sm btn-secondary">إغلاق</button>
+         </div>
+     </div>
+ </div>
+
+ <script>
+ (function() {
+     "use strict";
+
+     // =
+     // 1. CONSTANTS & DEFAULT 60-QUESTION BANKS PER SUBJECT
+     // =
+     const STORAGE_KEY = "university_exam_portal_custom_banks_v1";
+
+     const COURSE_NAMES = {
+         microbiology: "Microbiology",
+         pathology: "Pathology",
+         oral_physio: "Oral Physiology and Biology",
+         head_neck: "Head and Neck Anatomy"
+     };
+
+     const BASE_QUESTIONS = {
+         microbiology: [
+             { q: "Which bacterium is the primary etiological agent responsible for initiating dental caries?", options: ["Streptococcus mutans", "Porphyromonas gingivalis", "Treponema denticola", "Actinomyces israelii"], answer: 0 },
+             { q: "Which immunoglobulin is predominantly found in whole human saliva and provides mucosal immunity?", options: ["IgG", "IgM", "Secretory IgA (sIgA)", "IgE"], answer: 2 },
+             { q: "Porphyromonas gingivalis is strongly associated with which oral condition?", options: ["Acute necrotizing ulcerative gingivitis", "Chronic periodontitis", "Oral candidiasis", "Herpetic gingivostomatitis"], answer: 1 },
+             { q: "Which staining technique is used to identify Mycobacterium tuberculosis due to mycolic acids in its cell wall?", options: ["Gram stain", "Ziehl-Neelsen (Acid-fast) stain", "India ink stain", "Giemsa stain"], answer: 1 },
+             { q: "Bacterial endotoxins are chemically composed of:", options: ["Heat-labile proteins", "Lipopolysaccharide (LPS) from Gram-negative outer membrane", "Peptidoglycan from Gram-positive walls", "Teichoic acids"], answer: 1 },
+             { q: "Which virus causes herpetic whitlow and primary herpetic gingivostomatitis?", options: ["Epstein-Barr virus (EBV)", "Cytomegalovirus (CMV)", "Herpes simplex virus type 1 (HSV-1)", "Varicella-zoster virus (VZV)"], answer: 2 },
+             { q: "Candida albicans typically appears microscopically in pseudohyphal form when stained with:", options: ["Gram stain (appears Gram-positive)", "Ziehl-Neelsen stain", "Endospore stain", "Negative stain"], answer: 0 },
+             { q: "What is the standard sterilization temperature and pressure for a gravity-displacement autoclave?", options: ["100°C at 5 psi for 10 minutes", "121°C at 15 psi for 15–20 minutes", "160°C at 0 psi for 20 minutes", "134°C at 5 psi for 3 minutes"], answer: 1 },
+             { q: "Which bacterial structure is primarily responsible for adherence to acquired enamel pellicle?", options: ["Flagella", "Fimbriae / Pili and surface adhesins", "Endospores", "Mesosomes"], answer: 1 },
+             { q: "Koplik spots on the buccal mucosa are pathognomonic for which viral infection?", options: ["Mumps", "Rubella", "Measles (Rubeola)", "Chickenpox"], answer: 2 }
+         ],
+         pathology: [
+             { q: "Which type of necrosis is classically seen in tuberculous granulomas?", options: ["Coagulative necrosis", "Liquefactive necrosis", "Caseous necrosis", "Fat necrosis"], answer: 2 },
+             { q: "Apoptosis differs from necrosis in that apoptosis:", options: ["Always triggers an intense acute inflammatory response", "Involves cell shrinkage, chromatin condensation, and caspase activation", "Results in membrane rupture and enzymatic digestion", "Only occurs in pathological ischemia"], answer: 1 },
+             { q: "Which cell type is the hallmark of chronic granulomatous inflammation?", options: ["Neutrophil", "Eosinophil", "Epithelioid macrophage", "Basophil"], answer: 2 },
+             { q: "The most common odontogenic cyst of inflammatory origin is the:", options: ["Dentigerous cyst", "Radicular (periapical) cyst", "Odontogenic keratocyst", "Nasopalatine duct cyst"], answer: 1 },
+             { q: "Ameloblastoma most frequently occurs in which anatomical location?", options: ["Anterior maxilla", "Posterior mandible (molar-ramus area)", "Hard palate", "Floor of the mouth"], answer: 1 },
+             { q: "Which benign salivary gland tumor is the most common neoplasm of the parotid gland?", options: ["Warthin tumor", "Pleomorphic adenoma", "Mucoepidermoid carcinoma", "Adenoid cystic carcinoma"], answer: 1 },
+             { q: "Oral squamous cell carcinoma (OSCC) most commonly presents on which intraoral site?", options: ["Hard palate", "Lateral and ventral surfaces of the tongue", "Upper labial mucosa", "Attached gingiva"], answer: 1 },
+             { q: "Wickham striae are characteristic clinical features of:", options: ["Oral leukoplakia", "Oral lichen planus", "Erythroplakia", "Nicotinic stomatitis"], answer: 1 },
+             { q: "Which mediator is primarily responsible for immediate transient vasodilation and increased vascular permeability?", options: ["Histamine", "Interferon-gamma", "Collagenase", "Fibrinogen"], answer: 0 },
+             { q: "Reed-Sternberg cells are diagnostic for:", options: ["Burkitt lymphoma", "Hodgkin lymphoma", "Multiple myeloma", "Acute myeloid leukemia"], answer: 1 }
+         ],
+         oral_physio: [
+             { q: "Which major salivary gland produces the highest percentage of unstimulated (resting) whole saliva?", options: ["Parotid gland", "Submandibular gland", "Sublingual gland", "Minor labial glands"], answer: 1 },
+             { q: "During stimulated salivary secretion, which gland contributes the majority of salivary volume?", options: ["Sublingual gland", "Parotid gland", "Submandibular gland", "Von Ebner glands"], answer: 1 },
+             { q: "What is the primary buffering system in stimulated human saliva?", options: ["Phosphate buffer system", "Bicarbonate (HCO3-) buffer system", "Protein buffer system", "Ammonia buffer system"], answer: 1 },
+             { q: "According to the hydrodynamic theory of dentin sensitivity (Brännström), pain is caused by:", options: ["Direct innervation of the dentinoenamel junction", "Rapid fluid movement within dentinal tubules stimulating A-delta fibers", "Odontoblast action potentials", "Sympathetic vasoconstriction"], answer: 1 },
+             { q: "Which nerve fibers mediate sharp, localized, fast dental pain from the pulp?", options: ["Unmyelinated C fibers", "Myelinated A-delta fibers", "Autonomic postganglionic fibers", "A-alpha motor fibers"], answer: 1 },
+             { q: "Which mineral phase makes up approximately 96% by weight of mature dental enamel?", options: ["Calcium carbonate", "Carbonated hydroxyapatite crystals", "Amorphous calcium phosphate", "Octacalcium phosphate"], answer: 1 },
+             { q: "Salivary alpha-amylase (ptyalin) initiates the enzymatic digestion of:", options: ["Dietary triglycerides", "Starch (polysaccharides) into maltose", "Proteins into peptides", "Cellulose fibers"], answer: 1 },
+             { q: "The jaw-opening reflex is primarily triggered by stimulation of:", options: ["Muscle spindles in the masseter", "Mechanoreceptors in the periodontal ligament and oral mucosa", "Golgi tendon organs", "Temporomandibular joint capsule"], answer: 1 },
+             { q: "Which protein is rich in proline and helps maintain calcium supersaturation in saliva?", options: ["Lactoferrin", "Proline-rich proteins (PRPs) and statherin", "Lysozyme", "Mucin MUC5B"], answer: 1 },
+             { q: "Primary dentin is formed:", options: ["Only after root completion", "Before root formation is completed", "In response to dental caries", "Solely by cementoblasts"], answer: 1 }
+         ],
+         head_neck: [
+             { q: "Which cranial nerve exits the skull through the stylomastoid foramen?", options: ["Trigeminal nerve (CN V)", "Facial nerve (CN VII)", "Glossopharyngeal nerve (CN IX)", "Hypoglossal nerve (CN XII)"], answer: 1 },
+             { q: "All muscles of mastication are innervated by which branch of the trigeminal nerve?", options: ["Ophthalmic division (V1)", "Maxillary division (V2)", "Mandibular division (V3)", "Chorda tympani"], answer: 2 },
+             { q: "Which muscle is the ONLY muscle of mastication that depresses (opens) the mandible?", options: ["Masseter", "Temporalis", "Medial pterygoid", "Lateral pterygoid"], answer: 3 },
+             { q: "The parotid duct (Stensen's duct) pierces which muscle before opening opposite the upper second molar?", options: ["Masseter", "Buccinator", "Orbicularis oris", "Zygomaticus major"], answer: 1 },
+             { q: "Which artery passes through the foramen spinosum to supply the dura mater?", options: ["Maxillary artery", "Middle meningeal artery", "Inferior alveolar artery", "Superficial temporal artery"], answer: 1 },
+             { q: "Loss of general sensation to the anterior two-thirds of the tongue indicates damage to the:", options: ["Lingual nerve (branch of V3)", "Chorda tympani (branch of CN VII)", "Glossopharyngeal nerve (CN IX)", "Hypoglossal nerve (CN XII)"], answer: 0 },
+             { q: "Which nerve passes directly through the substance of the parotid gland without innervating it?", options: ["Auriculotemporal nerve", "Facial nerve (CN VII)", "Great auricular nerve", "Glossopharyngeal nerve"], answer: 1 },
+             { q: "The inferior alveolar nerve enters the mandible through the:", options: ["Mental foramen", "Mandibular foramen", "Incisive foramen", "Lingual foramen"], answer: 1 },
+             { q: "Which structure forms the anterior boundary of the posterior triangle of the neck?", options: ["Anterior border of trapezius", "Posterior border of sternocleidomastoid", "Middle third of clavicle", "Anterior midline of neck"], answer: 1 },
+             { q: "All intrinsic and extrinsic muscles of the tongue are innervated by the hypoglossal nerve (CN XII) EXCEPT:", options: ["Genioglossus", "Hyoglossus", "Styloglossus", "Palatoglossus (innervated by CN X)"], answer: 3 }
+         ]
+     };
+
+     function build60Bank(courseKey) {
+         const base = BASE_QUESTIONS[courseKey];
+         const full = [];
+         for (let i = 0; i < 60; i) {
+             const item = base[i % base.length];
+             const setNum = Math.floor(i / base.length) + 1;
+             full.push({
+                 q: setNum = 1 ? item.q : `[Part ${setNum}] ${item.q}`,
+                 options: [...item.options],
+                 answer: item.answer
+             });
+         }
+         return full;
+     }
+
+     const DEFAULT_BANKS = {
+         microbiology: build60Bank("microbiology"),
+         pathology: build60Bank("pathology"),
+         oral_physio: build60Bank("oral_physio"),
+         head_neck: build60Bank("head_neck")
+     };
+
+     // =
+     // 2. PERSISTENT LOCALSTORAGE HELPERS & APPLICATION STATE
+     // =
+     function loadSavedCustomBanks() {
+         try {
+             const raw = localStorage.getItem(STORAGE_KEY);
+             if (!raw) return {};
+             const parsed = JSON.parse(raw);
+             if (!parsed || typeof parsed ! "object") return {};
+
+             const clean = {};
+             Object.keys(COURSE_NAMES).forEach((key) => {
+                 if (Array.isArray(parsed[key]) && parsed[key].length > 0) {
+                     clean[key] = parsed[key].filter(
+                         (item) =>
+                             item &&
+                             typeof item.q = "string" &&
+                             Array.isArray(item.options) &&
+                             item.options.length >= 2 &&
+                             typeof item.answer = "number" &&
+                             item.answer >= 0 &&
+                             item.answer < item.options.length
+                     );
+                 }
+             });
+             return clean;
+         } catch (err) {
+             return {};
+         }
+     }
+
+     function persistCustomBanks() {
+         try {
+             localStorage.setItem(STORAGE_KEY, JSON.stringify(CUSTOM_BANKS));
+         } catch (err) {
+             showSetupAlert("تعذر الحفظ في التخزين المحلي للمتصفح (قد يكون ممتلئاً أو محظوراً).");
+         }
+     }
+
+     function questionsToRawText(list) {
+         const letters = ["a", "b", "c", "d"];
+         return list
+             .map((item, idx) => {
+                 const optsLines = item.options
+                     .map((opt, oIdx) => `${letters[oIdx] || (oIdx + 1)}. ${opt}`)
+                     .join("\n");
+                 const ansLetter = letters[item.answer] || "a";
+                 return `${idx + 1}. ${item.q}\n${optsLines}\nAnswer: ${ansLetter}`;
+             })
+             .join("\n\n");
+     }
+
+     function triggerDownload(filename, content, mimeType) {
+         const blob = new Blob([content], { type: mimeType });
+         const url = URL.createObjectURL(blob);
+         const a = document.createElement("a");
+         a.href = url;
+         a.download = filename;
+         document.body.appendChild(a);
+         a.click();
+         document.body.removeChild(a);
+         URL.revokeObjectURL(url);
+     }
+
+     const CUSTOM_BANKS = loadSavedCustomBanks();
+
+     const state = {
+         course: "microbiology",
+         mode: "two-way",
+         questions: [],
+         currentIndex: 0,
+         highestReached: 0,
+         answers: [],
+         flags: [],
+         secondsLeft: 3600,
+         totalSeconds: 3600,
+         timerId: null,
+         submitted: false
+     };
+
+     const $ = (id) => document.getElementById(id);
+
+     function escapeHtml(str) {
+         return String(str)
+             .replace(/&/g, "&amp;")
+             .replace(/</g, "&lt;")
+             .replace(/>/g, "&gt;")
+             .replace(/"/g, "&quot;");
+     }
+
+     // =
+     // 3. SETUP SCREEN & PERSISTENT BANK UI
+     // =
+     function showSetupAlert(msg, isSuccess = false) {
+         const box = $("setup-alert");
+         $("setup-alert-text").textContent = msg;
+         box.className = "alert-box " + (isSuccess ? "alert-success" : "alert-error");
+     }
+
+     function hideSetupAlert() {
+         $("setup-alert").classList.add("hidden");
+     }
+
+     function refreshCourseBadges() {
+         Object.keys(COURSE_NAMES).forEach((key) => {
+             const tag = $("badge-saved-" + key);
+             const list = CUSTOM_BANKS[key];
+             if (list && list.length > 0) {
+                 tag.textContent = `محفوظ: ${list.length} سؤال`;
+                 tag.classList.remove("hidden");
+             } else {
+                 tag.textContent = "";
+                 tag.classList.add("hidden");
+             }
+         });
+     }
+
+     function updateCustomUI() {
+         refreshCourseBadges();
+
+         const customList = CUSTOM_BANKS[state.course];
+         const panel = $("saved-bank-panel");
+         const select = $("question-count-select");
+
+         const oldOpt = select.querySelector('option[data-custom="1"]');
+         if (oldOpt) oldOpt.remove();
+
+         if (customList && customList.length > 0) {
+             panel.classList.remove("hidden");
+             $("saved-bank-summary").textContent =
+                 `يوجد (${customList.length}) سؤال محفوظ دائماً لمادة ${COURSE_NAMES[state.course]} مع إجاباتها المعتمدة.`;
+
+             const opt = document.createElement("option");
+             opt.value = String(customList.length);
+             opt.dataset.custom = "1";
+             opt.textContent = `${customList.length} Questions (أسئلتك المحفوظة)`;
+             opt.selected = true;
+             select.insertBefore(opt, select.firstChild);
+         } else {
+             panel.classList.add("hidden");
+             select.value = "60";
+         }
+     }
+
+     // Course Cards Click
+     document.querySelectorAll(".course-card").forEach((btn) => {
+         btn.addEventListener("click", () => {
+             state.course = btn.dataset.course;
+             document.querySelectorAll(".course-card").forEach((c) => c.classList.remove("active"));
+             btn.classList.add("active");
+             updateCustomUI();
+         });
+     });
+
+     // Mode Radio Change
+     document.querySelectorAll('input[name="examMode"]').forEach((radio) => {
+         radio.addEventListener("change", () => {
+             state.mode = radio.value;
+             $("label-two-way").classList.toggle("active", state.mode = "two-way");
+             $("label-one-way").classList.toggle("active", state.mode = "one-way");
+         });
+     });
+
+     $("btn-close-alert").addEventListener("click", hideSetupAlert);
+
+     function deleteSavedBankForCurrentCourse() {
+         delete CUSTOM_BANKS[state.course];
+         persistCustomBanks();
+         $("custom-textarea").value = "";
+         updateCustomUI();
+         showSetupAlert(
+             `تم حذف الأسئلة المحفوظة لمادة ${COURSE_NAMES[state.course]} واستعادة بنك الأسئلة الافتراضي (60 سؤال).`,
+             true
+         );
+     }
+
+     $("btn-reset-custom").addEventListener("click", deleteSavedBankForCurrentCourse);
+
+     // Export Saved Custom Questions (JSON & TXT)
+     $("btn-export-json").addEventListener("click", () => {
+         const list = CUSTOM_BANKS[state.course];
+         if (!list || list.length = 0) return;
+         const payload = JSON.stringify(
+             {
+                 course: state.course,
+                 courseName: COURSE_NAMES[state.course],
+                 exportedAt: new Date().toISOString(),
+                 totalQuestions: list.length,
+                 questions: list
+             },
+             null,
+             2
+         );
+         triggerDownload(`${state.course}_questions_backup.json`, payload, "application/json;charset=utf-8");
+     });
+
+     $("btn-export-txt").addEventListener("click", () => {
+         const list = CUSTOM_BANKS[state.course];
+         if (!list || list.length = 0) return;
+         const rawText = questionsToRawText(list);
+         triggerDownload(`${state.course}_questions_backup.txt`, rawText, "text/plain;charset=utf-8");
+     });
+
+     // View Saved Custom Questions Modal
+     function openSavedViewModal() {
+         const list = CUSTOM_BANKS[state.course] || [];
+         const letters = ["a", "b", "c", "d"];
+         $("saved-view-title").textContent = `الأسئلة المحفوظة: ${COURSE_NAMES[state.course]} (${list.length} سؤال)`;
+
+         if (list.length = 0) {
+             $("saved-view-body").innerHTML = `<p style="color:#5c6570;font-size:13px;">لا توجد أسئلة مخصصة محفوظة لهذه المادة حالياً.</p>`;
+         } else {
+             $("saved-view-body").innerHTML = list
+                 .map((item, idx) => {
+                     const ansIdx = item.answer;
+                     const ansLetter = letters[ansIdx] || "a";
+                     const ansText = item.options[ansIdx] || "";
+                     const optsHtml = item.options
+                         .map((opt, oIdx) => {
+                             const isRight = oIdx = ansIdx;
+                             return `<div style="padding:3px 6px;border-radius:3px;${isRight ? "background:#dcfce7;font-weight:700;color:#166534;" : ""}">
+                                 ${letters[oIdx] || oIdx + 1}. ${escapeHtml(opt)} ${isRight ? "&#10003;" : ""}
+                             </div>`;
+                         })
+                         .join("");
+
+                     return `
+                         <div class="saved-q-card">
+                             <div style="font-weight:700;margin-bottom:6px;" dir="auto">السؤال ${idx + 1}: ${escapeHtml(item.q)}</div>
+                             <div style="display:flex;flex-direction:column;gap:3px;margin-bottom:6px;" dir="auto">${optsHtml}</div>
+                             <div style="font-size:12px;color:#065f46;font-weight:700;">
+                                 الجواب المعتمد: (${ansLetter}) ${escapeHtml(ansText)}
+                             </div>
+                         </div>
+                     `;
+                 })
+                 .join("");
+         }
+
+         $("modal-saved-view").classList.remove("hidden");
+     }
+
+     $("btn-view-saved").addEventListener("click", openSavedViewModal);
+     $("btn-close-saved-x").addEventListener("click", () => $("modal-saved-view").classList.add("hidden"));
+     $("btn-close-saved-footer").addEventListener("click", () => $("modal-saved-view").classList.add("hidden"));
+
+     $("btn-edit-saved-from-modal").addEventListener("click", () => {
+         $("modal-saved-view").classList.add("hidden");
+         openImportModal();
+     });
+
+     // =
+     // 4. STRICT CUSTOM QUESTION & ANSWER PARSER
+     // =
+     function parseQuestions(raw) {
+         if (!raw || !raw.trim()) return [];
+
+         const lines = raw.replace(/\r\n/g, "\n").split("\n").map((l) => l.trim());
+         const blocks = [];
+         let current = [];
+
+         const ansRegex = /^(?:answer|ans|correct(?:\s*answer)?|key|solution|الجواب|الاجابة|الإجابة|الحل)\s*[:\-=]\s*(.+)$/i;
+
+         for (let i = 0; i < lines.length; i) {
+             const line = lines[i];
+             if (!line) {
+                 if (current.length > 0) {
+                     blocks.push(current);
+                     current = [];
+                 }
+             } else {
+                 current.push(line);
+                 if (ansRegex.test(line)) {
+                     blocks.push(current);
+                     current = [];
+                 }
+             }
+         }
+         if (current.length > 0) blocks.push(current);
+
+         const charToIndex = {
+             "a": 0, "أ": 0, "ا": 0, "1": 0,
+             "b": 1, "ب": 1, "2": 1,
+             "c": 2, "ج": 2, "ت": 2, "3": 2,
+             "d": 3, "د": 3, "ث": 3, "4": 3
+         };
+
+         const result = [];
+
+         blocks.forEach((block) => {
+             if (block.length < 3) return;
+
+             const qStem = block[0].replace(/^(?:q\s*)?\d+[\.\)\-:]\s*/i, "").trim();
+             const opts = [];
+             let explicitIdx = null;
+             let starIdx = null;
+
+             for (let i = 1; i < block.length; i) {
+                 const line = block[i];
+                 const m = line.match(ansRegex);
+                 if (m) {
+                     const val = m[1].trim().toLowerCase();
+                     const charMatch = val.match(/^[\(\[]?([a-dأابجثد1-4])[\)\]\.\:\-\s]?/i);
+                     if (charMatch && charToIndex[charMatch[1].toLowerCase()] ! undefined) {
+                         explicitIdx = charToIndex[charMatch[1].toLowerCase()];
+                     } else {
+                         const textMatchIdx = opts.findIndex((o) => o.toLowerCase() = val);
+                         if (textMatchIdx ! -1) explicitIdx = textMatchIdx;
+                     }
+                     continue;
+                 }
+
+                 if (opts.length < 4) {
+                     let optText = line;
+                     let starred = false;
+
+                     if (optText.startsWith("*") || optText.endsWith("*")) {
+                         starred = true;
+                         optText = optText.replace(/^\*+|\*+$/g, "").trim();
+                     }
+
+                     optText = optText.replace(/^[\(\[]?[a-dA-Dأابجثد1-4][\.\)\-:]\s*/, "").trim();
+
+                     if (optText.endsWith("*")) {
+                         starred = true;
+                         optText = optText.slice(0, -1).trim();
+                     }
+
+                     if (starred) starIdx = opts.length;
+                     opts.push(optText);
+                 }
+             }
+
+             const finalAnswer = explicitIdx ! null ? explicitIdx : starIdx;
+
+             if (qStem && opts.length >= 2) {
+                 result.push({
+                     q: qStem,
+                     options: opts,
+                     answer: finalAnswer ! null ? finalAnswer : 0,
+                     hasKey: finalAnswer ! null
+                 });
+             }
+         });
+
+         return result;
+     }
+
+     function refreshImportPreview() {
+         const parsed = parseQuestions($("custom-textarea").value);
+         $("preview-count").textContent = `${parsed.length} سؤال`;
+         $("save-count-num").textContent = String(parsed.length);
+
+         const container = $("preview-container");
+         if (parsed.length = 0) {
+             container.innerHTML = `<div style="text-align:center;color:#6b7280;font-size:12px;margin-top:80px;">الصق أسئلتك في المربع المجاور لتظهر هنا معاينة كل سؤال مع جوابه المعتمد...</div>`;
+             return;
+         }
+
+         const letters = ["a", "b", "c", "d"];
+         container.innerHTML = parsed
+             .map((item, idx) => {
+                 const l = letters[item.answer] || "a";
+                 const ansOpt = item.options[item.answer] || "";
+                 return `
+                     <div class="preview-item ${item.hasKey ? "valid" : "warn"}">
+                         <div style="font-weight:700; margin-bottom:4px;" dir="auto">${idx + 1}. ${escapeHtml(item.q)}</div>
+                         <div style="color:${item.hasKey ? "#065f46" : "#92400e"}; font-weight:600;">
+                             ${item.hasKey
+                                 ? `&#10003; الجواب المعتمد: (${l}) ${escapeHtml(ansOpt)}`
+                                 : `&#9888; لم يُكتب سطر Answer: تحت السؤال (افتراضي: a)`}
+                         </div>
+                     </div>
+                 `;
+             })
+             .join("");
+     }
+
+     function openImportModal() {
+         $("import-modal-title").textContent = `إضافة / تعديل أسئلتك لمادة: ${COURSE_NAMES[state.course]}`;
+         const existing = CUSTOM_BANKS[state.course];
+         if (existing && existing.length > 0 && !$("custom-textarea").value.trim()) {
+             $("custom-textarea").value = questionsToRawText(existing);
+         }
+         $("modal-import").classList.remove("hidden");
+         refreshImportPreview();
+     }
+
+     $("btn-open-import").addEventListener("click", openImportModal);
+     $("btn-close-import-x").addEventListener("click", () => $("modal-import").classList.add("hidden"));
+     $("btn-cancel-import").addEventListener("click", () => $("modal-import").classList.add("hidden"));
+     $("custom-textarea").addEventListener("input", refreshImportPreview);
+
+     $("btn-clear-custom-modal").addEventListener("click", () => {
+         $("modal-import").classList.add("hidden");
+         deleteSavedBankForCurrentCourse();
+         refreshImportPreview();
+     });
+
+     $("btn-save-import").addEventListener("click", () => {
+         const parsed = parseQuestions($("custom-textarea").value);
+         if (parsed.length = 0) {
+             $("modal-import").classList.add("hidden");
+             showSetupAlert("لم يتم العثور على أسئلة صالحة. تأكد من كتابة السؤال ثم الخيارات ثم Answer: a/b/c/d.");
+             return;
+         }
+         CUSTOM_BANKS[state.course] = parsed;
+         persistCustomBanks();
+         updateCustomUI();
+         $("modal-import").classList.add("hidden");
+         showSetupAlert(
+             `تم حفظ واعتماد ${parsed.length} سؤال بإجاباتك المحددة في المتصفح لمادة ${COURSE_NAMES[state.course]}! ستبقى محفوظة عند عودتك لاحقاً.`,
+             true
+         );
+     });
+
+     // =
+     // 5. EXAM ENGINE (SINGLE QUESTION PER PAGE)
+     // =
+     function startExam() {
+         hideSetupAlert();
+         const pwd = $("exam-password").value.trim();
+         if (pwd ! "2007") {
+             showSetupAlert("كلمة المرور غير صحيحة! يرجى إدخال كلمة السر الصحيحة (2007).");
+             $("exam-password").focus();
+             return;
+         }
+
+         const modeChecked = document.querySelector('input[name="examMode"]:checked');
+         state.mode = modeChecked ? modeChecked.value : "two-way";
+
+         const customList = CUSTOM_BANKS[state.course];
+         if (customList && customList.length > 0) {
+             state.questions = customList.map((q) => ({ ...q, options: [...q.options] }));
+         } else {
+             const count = parseInt($("question-count-select").value, 10) || 60;
+             state.questions = DEFAULT_BANKS[state.course].slice(0, count);
+         }
+
+         const mins = parseInt($("duration-select").value, 10) || 60;
+         state.totalSeconds = mins * 60;
+         state.secondsLeft = mins * 60;
+         state.currentIndex = 0;
+         state.highestReached = 0;
+         state.answers = new Array(state.questions.length).fill(null);
+         state.flags = new Array(state.questions.length).fill(false);
+         state.submitted = false;
+
+         $("header-course-badge").textContent = COURSE_NAMES[state.course];
+         $("breadcrumb-course").textContent = COURSE_NAMES[state.course];
+         $("header-mode-badge").textContent = state.mode = "one-way" ? "One-Way Exam" : "Two-Way Exam";
+         $("one-way-banner").classList.toggle("hidden", state.mode ! "one-way");
+         $("header-exam-info").classList.remove("hidden");
+
+         $("view-setup").classList.add("hidden");
+         $("view-summary").classList.add("hidden");
+         $("view-results").classList.add("hidden");
+         $("view-exam").classList.remove("hidden");
+
+         renderCurrentQuestion();
+         renderNavGrid();
+         startTimer();
+     }
+
+     $("btn-start-exam").addEventListener("click", startExam);
+     $("exam-password").addEventListener("keydown", (e) => {
+         if (e.key = "Enter") startExam();
+     });
+
+     function renderCurrentQuestion() {
+         const idx = state.currentIndex;
+         const total = state.questions.length;
+         const item = state.questions[idx];
+         const chosen = state.answers[idx];
+         const isFlagged = state.flags[idx];
+
+         $("q-num-label").textContent = String(idx + 1);
+         $("q-status-label").textContent = chosen ! null ? "Answer saved" : "Not yet answered";
+
+         const flagBtn = $("btn-toggle-flag");
+         flagBtn.classList.toggle("flagged", isFlagged);
+         $("flag-icon").innerHTML = isFlagged ? "&#9873;" : "&#9872;";
+         $("flag-text").textContent = isFlagged ? "Remove flag" : "Flag question";
+
+         $("question-stem").textContent = item.q;
+
+         const letters = ["a.", "b.", "c.", "d."];
+         const optionsContainer = $("options-list");
+         optionsContainer.innerHTML = "";
+
+         item.options.forEach((optText, optIdx) => {
+             const label = document.createElement("label");
+             label.className = "option-item" + (chosen = optIdx ? " selected" : "");
+             label.setAttribute("dir", "auto");
+
+             const radio = document.createElement("input");
+             radio.type = "radio";
+             radio.name = "current_q_option";
+             radio.checked = chosen = optIdx;
+             radio.addEventListener("change", () => {
+                 state.answers[idx] = optIdx;
+                 renderCurrentQuestion();
+                 renderNavGrid();
+             });
+
+             const letterSpan = document.createElement("span");
+             letterSpan.className = "option-letter";
+             letterSpan.textContent = letters[optIdx] || "";
+
+             const textSpan = document.createElement("span");
+             textSpan.className = "option-text";
+             textSpan.textContent = optText;
+
+             label.appendChild(radio);
+             label.appendChild(letterSpan);
+             label.appendChild(textSpan);
+             optionsContainer.appendChild(label);
+         });
+
+         $("btn-clear-choice").classList.toggle("hidden", chosen = null);
+
+         const prevBtn = $("btn-prev");
+         if (state.mode = "one-way") {
+             prevBtn.classList.add("hidden");
+         } else {
+             prevBtn.classList.remove("hidden");
+             prevBtn.disabled = idx = 0;
+         }
+
+         const nextBtn = $("btn-next");
+         nextBtn.textContent = idx = total - 1 ? "Finish attempt ..." : "Next page →";
+     }
+
+     $("btn-toggle-flag").addEventListener("click", () => {
+         state.flags[state.currentIndex] = !state.flags[state.currentIndex];
+         renderCurrentQuestion();
+         renderNavGrid();
+     });
+
+     $("btn-clear-choice").addEventListener("click", () => {
+         state.answers[state.currentIndex] = null;
+         renderCurrentQuestion();
+         renderNavGrid();
+     });
+
+     $("btn-prev").addEventListener("click", () => {
+         if (state.mode = "one-way") return;
+         if (state.currentIndex > 0) {
+             state.currentIndex--;
+             renderCurrentQuestion();
+             renderNavGrid();
+         }
+     });
+
+     $("btn-next").addEventListener("click", () => {
+         if (state.currentIndex < state.questions.length - 1) {
+             state.currentIndex;
+             if (state.currentIndex > state.highestReached) {
+                 state.highestReached = state.currentIndex;
+             }
+             renderCurrentQuestion();
+             renderNavGrid();
+         } else {
+             openSummary();
+         }
+     });
+
+     // =
+     // 6. QUIZ NAVIGATION SIDEBAR GRID
+     // =
+     function renderNavGrid() {
+         const grid = $("qn-grid");
+         grid.innerHTML = "";
+
+         const answeredCount = state.answers.filter((a) => a ! null).length;
+         $("nav-progress-text").textContent = `${answeredCount} / ${state.questions.length}`;
+
+         state.questions.forEach((_, idx) => {
+             const btn = document.createElement("button");
+             btn.type = "button";
+             btn.className = "qn-btn";
+
+             const isCurrent = idx = state.currentIndex;
+             const isAnswered = state.answers[idx] ! null;
+             const isFlagged = state.flags[idx];
+             const isLocked = state.mode = "one-way" && idx < state.highestReached;
+
+             if (isCurrent) btn.classList.add("qn-current");
+             if (isAnswered) btn.classList.add("qn-answered");
+             if (isFlagged) btn.classList.add("qn-flagged");
+             if (isLocked) {
+                 btn.classList.add("qn-locked");
+                 btn.disabled = true;
+                 btn.title = "Locked (One-Way Exam)";
+             }
+
+             btn.innerHTML = `
+                 <span>${idx + 1}</span>
+                 <span class="qn-flag-tri"></span>
+                 <span class="qn-fill"></span>
+             `;
+
+             if (!isLocked) {
+                 btn.addEventListener("click", () => {
+                     if (state.mode = "one-way" && idx > state.highestReached) {
+                         state.highestReached = idx;
+                     }
+                     state.currentIndex = idx;
+                     renderCurrentQuestion();
+                     renderNavGrid();
+                 });
+             }
+
+             grid.appendChild(btn);
+         });
+     }
+
+     // =
+     // 7. COUNTDOWN TIMER & AUTO-SUBMIT
+     // =
+     function formatTime(secs) {
+         const h = Math.floor(secs / 3600);
+         const m = Math.floor((secs % 3600) / 60);
+         const s = secs % 60;
+         const pad = (n) => String(n).padStart(2, "0");
+         return `${pad(h)}:${pad(m)}:${pad(s)}`;
+     }
+
+     function startTimer() {
+         clearInterval(state.timerId);
+         updateTimerDisplay();
+
+         state.timerId = setInterval(() => {
+             if (state.submitted) {
+                 clearInterval(state.timerId);
+                 return;
+             }
+             state.secondsLeft--;
+             if (state.secondsLeft <= 0) {
+                 state.secondsLeft = 0;
+                 updateTimerDisplay();
+                 clearInterval(state.timerId);
+                 finalizeExam("Time Expired (Auto-Submitted)");
+             } else {
+                 updateTimerDisplay();
+             }
+         }, 1000);
+     }
+
+     function updateTimerDisplay() {
+         $("timer-display").textContent = formatTime(state.secondsLeft);
+         $("timer-container").classList.toggle("urgent", state.secondsLeft <= 300);
+     }
+
+     // =
+     // 8. SUMMARY & FINAL GRADING (STRICTLY USING PROVIDED ANSWER KEY)
+     // =
+     function openSummary() {
+         $("view-exam").classList.add("hidden");
+         $("view-summary").classList.remove("hidden");
+
+         const tbody = $("summary-tbody");
+         tbody.innerHTML = "";
+
+         state.questions.forEach((_, idx) => {
+             const tr = document.createElement("tr");
+             const answered = state.answers[idx] ! null;
+             const flagged = state.flags[idx];
+             const locked = state.mode = "one-way" && idx < state.highestReached;
+
+             const qCell = document.createElement("td");
+             if (locked) {
+                 qCell.innerHTML = `<span style="color:#9ca3af;">Question ${idx + 1} (Locked)</span>`;
+             } else {
+                 const link = document.createElement("button");
+                 link.type = "button";
+                 link.style.cssText = "background:none;border:none;color:var(--primary);font-weight:700;text-decoration:underline;";
+                 link.textContent = `Question ${idx + 1}`;
+                 link.addEventListener("click", () => {
+                     state.currentIndex = idx;
+                     $("view-summary").classList.add("hidden");
+                     $("view-exam").classList.remove("hidden");
+                     renderCurrentQuestion();
+                     renderNavGrid();
+                 });
+                 qCell.appendChild(link);
+             }
+
+             const statusCell = document.createElement("td");
+             statusCell.innerHTML = answered
+                 ? `<span style="color:#065f46;font-weight:600;">Answer saved</span>`
+                 : `<span style="color:#b45309;">Not yet answered</span>`;
+
+             const flagCell = document.createElement("td");
+             flagCell.innerHTML = flagged ? `<span style="color:#d93025;font-weight:700;">&#9873; Flagged</span>` : "—";
+
+             tr.appendChild(qCell);
+             tr.appendChild(statusCell);
+             tr.appendChild(flagCell);
+             tbody.appendChild(tr);
+         });
+     }
+
+     $("btn-finish-attempt").addEventListener("click", openSummary);
+
+     $("btn-return-attempt").addEventListener("click", () => {
+         $("view-summary").classList.add("hidden");
+         $("view-exam").classList.remove("hidden");
+         renderCurrentQuestion();
+         renderNavGrid();
+     });
+
+     $("btn-open-submit-modal").addEventListener("click", () => {
+         const hasUnanswered = state.answers.some((a) => a = null);
+         $("submit-unanswered-warn").classList.toggle("hidden", !hasUnanswered);
+         $("modal-submit").classList.remove("hidden");
+     });
+
+     $("btn-close-submit-x").addEventListener("click", () => $("modal-submit").classList.add("hidden"));
+     $("btn-cancel-submit").addEventListener("click", () => $("modal-submit").classList.add("hidden"));
+
+     $("btn-confirm-submit").addEventListener("click", () => {
+         $("modal-submit").classList.add("hidden");
+         finalizeExam("Manual Submission");
+     });
+
+     function finalizeExam(reason) {
+         if (state.submitted) return;
+         state.submitted = true;
+         clearInterval(state.timerId);
+
+         $("modal-submit").classList.add("hidden");
+         $("view-exam").classList.add("hidden");
+         $("view-summary").classList.add("hidden");
+         $("header-exam-info").classList.add("hidden");
+         $("view-results").classList.remove("hidden");
+
+         let correctCount = 0;
+         state.questions.forEach((q, idx) => {
+             if (state.answers[idx] = q.answer) correctCount++;
+         });
+
+         const total = state.questions.length;
+         const pct = total > 0 ? ((correctCount / total) * 100).toFixed(1) : "0.0";
+         const elapsed = Math.max(0, state.totalSeconds - state.secondsLeft);
+
+         $("result-reason").textContent = reason;
+         $("result-title").textContent = `${COURSE_NAMES[state.course]} - Final Exam Results`;
+         $("res-score").textContent = `${correctCount} / ${total}`;
+         $("res-percent").textContent = `${pct}%`;
+         $("res-time").textContent = formatTime(elapsed);
+
+         const letters = ["a", "b", "c", "d"];
+         const reviewList = $("review-list");
+         reviewList.innerHTML = state.questions
+             .map((q, idx) => {
+                 const userAns = state.answers[idx];
+                 const isCorrect = userAns = q.answer;
+                 const borderCol = isCorrect ? "#16a34a" : "#dc2626";
+                 const bgBadge = isCorrect ? "#dcfce7" : "#fee2e2";
+                 const txtBadge = isCorrect ? "#166534" : "#991b1b";
+
+                 const userText = userAns !== null
+                     ? `(${letters[userAns]}) ${escapeHtml(q.options[userAns])}`
+                     : "لم يتم الإجابة (Unanswered)";
+                 const rightText = `(${letters[q.answer]}) ${escapeHtml(q.options[q.answer])}`;
+
+                 return `
+                     <div class="card" style="padding:16px; border-left:5px solid ${borderCol};">
+                         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                             <strong>Question ${idx + 1}</strong>
+                             <span style="background:${bgBadge}; color:${txtBadge}; font-size:12px; font-weight:700; padding:2px 8px; border-radius:4px;">
+                                 ${isCorrect ? "Correct (1/1)" : "Incorrect (0/1)"}
+                             </span>
+                         </div>
+                         <div style="font-size:15px; font-weight:600; margin-bottom:10px;" dir="auto">${escapeHtml(q.q)}</div>
+                         <div style="font-size:13.5px; display:flex; flex-direction:column; gap:4px;">
+                             <div><strong>إجابتك:</strong> <span style="color:${isCorrect ? "#166534" : "#991b1b"};">${userText}</span></div>
+                             <div><strong>الإجابة المعتمدة:</strong> <span style="color:#166534; font-weight:700;">${rightText}</span></div>
+                         </div>
+                     </div>
+                 `;
+             })
+             .join("");
+     }
+
+     $("btn-new-exam").addEventListener("click", () => {
+         $("view-results").classList.add("hidden");
+         $("view-setup").classList.remove("hidden");
+         $("exam-password").value = "";
+         updateCustomUI();
+     });
+
+     // Initialize UI on load
+     updateCustomUI();
+ })();
+ </script>
+
+</body>
+</html>
+
